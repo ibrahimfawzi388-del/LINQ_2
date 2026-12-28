@@ -6,6 +6,7 @@
         {
             //Solve.top3();
             //Solve.page2(2, 5);  //2. show page 2 of products, with page size = 5
+            //Solve.PriceLess25(); //3. Take products from the list as long as Their UnitPrice is less than $25 (list is ordered by price).
         }
     }
 }

@@ -24,6 +24,15 @@
                 Console.WriteLine(x);
             }
         }
-
+        //3. Take products from the list as long as Their UnitPrice is less than
+        //$25 (list is ordered by price).
+        static public void PriceLess25()
+        {
+            var res = Source.ProductList.OrderBy(x=>x.UnitPrice).TakeWhile(x=>x.UnitPrice<25);
+            foreach (var x in res)
+            {
+                Console.WriteLine(x);
+            }
+        }
     }
 }
