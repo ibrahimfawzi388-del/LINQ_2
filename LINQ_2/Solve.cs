@@ -1,4 +1,7 @@
-﻿namespace LINQ_2
+﻿using System.Drawing;
+using System.Text.RegularExpressions;
+
+namespace LINQ_2
 {
     static public class Solve
     {
@@ -47,6 +50,16 @@
             int[] ids = { 3, 9, 13, 18 };
             var res = ids.Contains(9);
             Console.WriteLine(res);
+        }
+        //6. Group all products by Category and print each group with its
+        //product count.
+        static public void groupbycategory()
+        {
+            var res = Source.ProductList.GroupBy(x=>x.Category);
+            foreach (var x in res)
+            {
+                Console.WriteLine($"{x.Key},{x.Count()}");
+            }
         }
     }
 }
