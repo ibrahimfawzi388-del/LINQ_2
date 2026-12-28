@@ -40,5 +40,13 @@
             var res = Source.ProductList.Where(x=>x.Category== "Seafood").All(x=>x.UnitsInStock>0);
             Console.WriteLine(res);
         }
+        //5. Check if the ID list contains 9
+        //int[] ids = { 3, 9, 13, 18 };
+        static public void CheckInList()
+        {
+            int[] ids = { 3, 9, 13, 18 };
+            var res = ids.Contains(9);
+            Console.WriteLine(res);
+        }
     }
 }
