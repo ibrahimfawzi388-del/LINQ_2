@@ -11,6 +11,7 @@
             //Solve.CheckInList();
             //Solve.groupbycategory();
             //Solve.groupbycategory2();
+            //Solve.findcategories();
         }
     }
 }

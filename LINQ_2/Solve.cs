@@ -75,5 +75,14 @@ namespace LINQ_2
                 Console.WriteLine("\n");
             }
         }
+        //8. Find all categories that have MORE THAN 3 products
+        static public void findcategories()
+        {
+            var res = Source.ProductList.GroupBy(x => x.Category).Where(x => x.Count() > 3);
+            foreach (var x in res)
+            {
+                Console.WriteLine($"{x.Key},{x.Count()}");
+            }
+        }
     }
 }
