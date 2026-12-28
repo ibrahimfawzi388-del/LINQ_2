@@ -34,5 +34,11 @@
                 Console.WriteLine(x);
             }
         }
+        // 4. Check if ALL products in the "Seafood" category are in stock
+        static public void CheckInStock()
+        {
+            var res = Source.ProductList.Where(x=>x.Category== "Seafood").All(x=>x.UnitsInStock>0);
+            Console.WriteLine(res);
+        }
     }
 }
