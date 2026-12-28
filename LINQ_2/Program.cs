@@ -9,7 +9,8 @@
             //Solve.PriceLess25(); //3. Take products from the list as long as Their UnitPrice is less than $25 (list is ordered by price).
             //Solve.CheckInStock();
             //Solve.CheckInList();
-            Solve.groupbycategory();
+            //Solve.groupbycategory();
+            //Solve.groupbycategory2();
         }
     }
 }

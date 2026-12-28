@@ -61,5 +61,19 @@ namespace LINQ_2
                 Console.WriteLine($"{x.Key},{x.Count()}");
             }
         }
+        //7. Group products by Category and project only product names per group
+        static public void groupbycategory2()
+        {
+            var res = Source.ProductList.GroupBy(x => x.Category).Select(x=>new {gname= x.Key,pname=x.Select(p=>p.ProductName).ToList()});
+            foreach (var g in res)
+            {
+                Console.WriteLine($"{g.gname} : ");
+                foreach (var n in g.pname)
+                {
+                    Console.Write($"{n} , ");
+                }
+                Console.WriteLine("\n");
+            }
+        }
     }
 }
