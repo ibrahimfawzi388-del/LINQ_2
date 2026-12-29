@@ -152,5 +152,11 @@ namespace LINQ_2
                 Console.WriteLine(p);
             }
         }
+        //16. Get the first product whose price is greater than $50.
+        static public void firstproductGreaterthan50()
+        {
+            var res = Source.ProductList.FirstOrDefault(x=>x.UnitPrice>50);
+            Console.WriteLine(res);
+        }
     }
 }
