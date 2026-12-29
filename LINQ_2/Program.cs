@@ -12,6 +12,7 @@
             //Solve.groupbycategory();
             //Solve.groupbycategory2();
             //Solve.findcategories();
+            //Solve.QUERYGROUP();
         }
     }
 }

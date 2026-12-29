@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System.Collections;
+using System.Drawing;
 using System.Text.RegularExpressions;
 
 namespace LINQ_2
@@ -82,6 +83,18 @@ namespace LINQ_2
             foreach (var x in res)
             {
                 Console.WriteLine($"{x.Key},{x.Count()}");
+            }
+        }
+        //9. Using QUERY SYNTAX, group customers by Country, and for each
+        //group select { Country, Count, TotalOrderValue}.
+        static public void QUERYGROUP()
+        {
+            var res = from c in Source.CustomerList
+                      group c by c.Country into g
+                      select new { g.Key, num = g.Count(), TotalOrderValue = g.Sum(x => x.Orders.Sum(o => o.Total)) };
+            foreach (var x in res)
+            {
+                Console.WriteLine(x);
             }
         }
     }
