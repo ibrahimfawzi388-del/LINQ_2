@@ -21,6 +21,7 @@
             //Solve.BuildaDictionary();
             //Solve.firstproductGreaterthan50();
             //Solve.firstproductGreaterthan500();
+            //Solve.multiplication7();
         }
     }
 }

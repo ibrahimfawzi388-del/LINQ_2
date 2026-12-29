@@ -164,5 +164,11 @@ namespace LINQ_2
             var res = Source.ProductList.FirstOrDefault(x => x.UnitPrice > 500);
             Console.WriteLine(res);
         }
+        //18. Generate a multiplication table row for 7
+        static public void multiplication7()
+        {
+            var res = Enumerable.Range(1, 12).Aggregate("",(a, b) => a+$"7*{b}={b* 7} , ");
+            Console.WriteLine(res);
+        }
     }
 }
