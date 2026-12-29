@@ -103,5 +103,12 @@ namespace LINQ_2
             var res = Source.ProductList.Where(x => x.UnitsInStock > 0).Count();
             Console.WriteLine(res);
         }
+        //11. Find the CHEAPEST and MOST EXPENSIVE product prices
+        static public void CHEAPESTEXPENSIVEproduct()
+        {
+            var res = Source.ProductList.OrderByDescending(x => x.UnitPrice);
+
+            Console.WriteLine($"EXPENSIVE : {res.FirstOrDefault()} {"\n"}CHEAPEST : {res.LastOrDefault()}");
+        }
     }
 }
