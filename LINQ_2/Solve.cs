@@ -158,5 +158,11 @@ namespace LINQ_2
             var res = Source.ProductList.FirstOrDefault(x=>x.UnitPrice>50);
             Console.WriteLine(res);
         }
+        //17. Try to get the first product with a price > $500. it returns null instead of throwing.
+        static public void firstproductGreaterthan500()
+        {
+            var res = Source.ProductList.FirstOrDefault(x => x.UnitPrice > 500);
+            Console.WriteLine(res);
+        }
     }
 }

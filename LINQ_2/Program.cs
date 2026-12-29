@@ -20,6 +20,7 @@
             //Solve.inlist1NOTinlist2();
             //Solve.BuildaDictionary();
             //Solve.firstproductGreaterthan50();
+            //Solve.firstproductGreaterthan500();
         }
     }
 }
