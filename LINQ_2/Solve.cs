@@ -130,5 +130,17 @@ namespace LINQ_2
                 Console.WriteLine(x);
             }
         }
+        //14. Find countries that appear in list1 but NOT in list2
+        //(case-insensitive).
+        static public void inlist1NOTinlist2()
+        {
+            string[] list1 = { "Germany", "France", "UK", "Spain" };
+            string[] list2 = { "france", "SPAIN", "Italy" };
+            var res = list1.Except(list2,StringComparer.OrdinalIgnoreCase);
+            foreach (var x in res)
+            {
+                Console.WriteLine(x);
+            }
+        }
     }
 }
