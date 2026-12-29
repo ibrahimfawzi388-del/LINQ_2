@@ -97,5 +97,11 @@ namespace LINQ_2
                 Console.WriteLine(x);
             }
         }
+        //10. Calculate the total number of units in stock across all products
+        static public void numberofunits()
+        {
+            var res = Source.ProductList.Where(x => x.UnitsInStock > 0).Count();
+            Console.WriteLine(res);
+        }
     }
 }
