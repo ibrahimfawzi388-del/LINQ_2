@@ -15,6 +15,7 @@
             //Solve.QUERYGROUP();
             //Solve.numberofunits();
             //Solve.CHEAPESTEXPENSIVEproduct();
+            //Solve.distinctlist();
         }
     }
 }

@@ -110,5 +110,14 @@ namespace LINQ_2
 
             Console.WriteLine($"EXPENSIVE : {res.FirstOrDefault()} {"\n"}CHEAPEST : {res.LastOrDefault()}");
         }
+        //12. Get a distinct list of all product categories
+        static public void distinctlist()
+        {
+            var res  = Source.ProductList.Select(p => p.Category).Distinct().ToList();
+            foreach (var x in res)
+            {
+                Console.WriteLine(x);
+            }
+        }
     }
 }
