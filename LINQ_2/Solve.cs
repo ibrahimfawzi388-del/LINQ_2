@@ -8,21 +8,21 @@ namespace LINQ_2
     {
         // 1. Get top 3 most expensive products
         static public void top3()
-       {
+        {
             var res = Source.ProductList.OrderByDescending(x => x.UnitPrice).Take(3);
 
             foreach (var x in res)
             {
                 Console.WriteLine(x);
             }
-       }
-        
+        }
+
         //2. show page 2 of products, with page size = 5
-        static public void page2(int p,int s)
+        static public void page2(int p, int s)
         {
-            int page=p;
-            int size=s;
-            var res = Source.ProductList.Skip((p-1)*s).Take(s);
+            int page = p;
+            int size = s;
+            var res = Source.ProductList.Skip((p - 1) * s).Take(s);
             foreach (var x in res)
             {
                 Console.WriteLine(x);
@@ -32,7 +32,7 @@ namespace LINQ_2
         //$25 (list is ordered by price).
         static public void PriceLess25()
         {
-            var res = Source.ProductList.OrderBy(x=>x.UnitPrice).TakeWhile(x=>x.UnitPrice<25);
+            var res = Source.ProductList.OrderBy(x => x.UnitPrice).TakeWhile(x => x.UnitPrice < 25);
             foreach (var x in res)
             {
                 Console.WriteLine(x);
@@ -41,7 +41,7 @@ namespace LINQ_2
         // 4. Check if ALL products in the "Seafood" category are in stock
         static public void CheckInStock()
         {
-            var res = Source.ProductList.Where(x=>x.Category== "Seafood").All(x=>x.UnitsInStock>0);
+            var res = Source.ProductList.Where(x => x.Category == "Seafood").All(x => x.UnitsInStock > 0);
             Console.WriteLine(res);
         }
         //5. Check if the ID list contains 9
@@ -56,7 +56,7 @@ namespace LINQ_2
         //product count.
         static public void groupbycategory()
         {
-            var res = Source.ProductList.GroupBy(x=>x.Category);
+            var res = Source.ProductList.GroupBy(x => x.Category);
             foreach (var x in res)
             {
                 Console.WriteLine($"{x.Key},{x.Count()}");
@@ -65,7 +65,7 @@ namespace LINQ_2
         //7. Group products by Category and project only product names per group
         static public void groupbycategory2()
         {
-            var res = Source.ProductList.GroupBy(x => x.Category).Select(x=>new {gname= x.Key,pname=x.Select(p=>p.ProductName).ToList()});
+            var res = Source.ProductList.GroupBy(x => x.Category).Select(x => new { gname = x.Key, pname = x.Select(p => p.ProductName).ToList() });
             foreach (var g in res)
             {
                 Console.WriteLine($"{g.gname} : ");
@@ -113,7 +113,7 @@ namespace LINQ_2
         //12. Get a distinct list of all product categories
         static public void distinctlist()
         {
-            var res  = Source.ProductList.Select(p => p.Category).Distinct().ToList();
+            var res = Source.ProductList.Select(p => p.Category).Distinct().ToList();
             foreach (var x in res)
             {
                 Console.WriteLine(x);
@@ -124,8 +124,8 @@ namespace LINQ_2
         {
             int[] setA = { 1, 3, 5, 7, 9, 11, 13 };
             int[] setB = { 3, 6, 9, 12, 15, 13 };
-            var res =setA.Except(setB);
-            foreach(var x in res)
+            var res = setA.Except(setB);
+            foreach (var x in res)
             {
                 Console.WriteLine(x);
             }
@@ -136,10 +136,20 @@ namespace LINQ_2
         {
             string[] list1 = { "Germany", "France", "UK", "Spain" };
             string[] list2 = { "france", "SPAIN", "Italy" };
-            var res = list1.Except(list2,StringComparer.OrdinalIgnoreCase);
+            var res = list1.Except(list2, StringComparer.OrdinalIgnoreCase);
             foreach (var x in res)
             {
                 Console.WriteLine(x);
+            }
+        }
+        //15. Build a Dictionary<int, Product> keyed by ProductID.Then
+        //retrieve and print the product with ID = 18.
+        static public void BuildaDictionary()
+        {
+            Dictionary<int, Product> dic = Source.ProductList.ToDictionary(p => p.ProductID);
+            if(dic.TryGetValue(18,out var p))
+            {
+                Console.WriteLine(p);
             }
         }
     }
