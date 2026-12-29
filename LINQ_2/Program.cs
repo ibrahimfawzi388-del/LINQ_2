@@ -22,6 +22,7 @@
             //Solve.firstproductGreaterthan50();
             //Solve.firstproductGreaterthan500();
             //Solve.multiplication7();
+            //Solve.even1to30();
         }
     }
 }

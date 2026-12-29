@@ -170,5 +170,14 @@ namespace LINQ_2
             var res = Enumerable.Range(1, 12).Aggregate("",(a, b) => a+$"7*{b}={b* 7} , ");
             Console.WriteLine(res);
         }
+        //19. Generate even numbers between 1 and 30.
+        static public void even1to30()
+        {
+            var res = Enumerable.Range(1,30).Where(x=>x%2==0);
+            foreach(var x in res)
+            {
+                Console.WriteLine(x);
+            }
+        }
     }
 }
